@@ -1,0 +1,9 @@
+{"version": "e98ccc30fd2b", "path": "react", "requested": null, "expected": ["output", "trace"], "observed": ["output", "trace"], "result": "PASS"}
+{"version": "e98ccc30fd2b", "path": "react", "requested": ["output"], "expected": ["output"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "e98ccc30fd2b", "path": "react", "requested": ["trace"], "expected": ["trace"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "e98ccc30fd2b", "path": "single-round", "requested": null, "expected": ["output", "trace"], "observed": ["output", "trace"], "result": "PASS"}
+{"version": "e98ccc30fd2b", "path": "single-round", "requested": ["output"], "expected": ["output"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "e98ccc30fd2b", "path": "single-round", "requested": ["trace"], "expected": ["trace"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "e98ccc30fd2b", "path": "task-loop", "requested": null, "expected": ["output", "trace"], "observed": ["output", "trace"], "result": "PASS"}
+{"version": "e98ccc30fd2b", "path": "task-loop", "requested": ["output"], "expected": ["output"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "e98ccc30fd2b", "path": "task-loop", "requested": ["trace"], "expected": ["trace"], "observed": ["output", "trace"], "result": "FAIL"}

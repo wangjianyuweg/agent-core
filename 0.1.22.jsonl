@@ -1,0 +1,9 @@
+{"version": "0.1.22", "path": "react", "requested": null, "expected": ["output", "trace"], "observed": ["output", "trace"], "result": "PASS"}
+{"version": "0.1.22", "path": "react", "requested": ["output"], "expected": ["output"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "0.1.22", "path": "react", "requested": ["trace"], "expected": ["trace"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "0.1.22", "path": "single-round", "requested": null, "expected": ["output", "trace"], "observed": ["output", "trace"], "result": "PASS"}
+{"version": "0.1.22", "path": "single-round", "requested": ["output"], "expected": ["output"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "0.1.22", "path": "single-round", "requested": ["trace"], "expected": ["trace"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "0.1.22", "path": "task-loop", "requested": null, "expected": ["output", "trace"], "observed": ["output", "trace"], "result": "PASS"}
+{"version": "0.1.22", "path": "task-loop", "requested": ["output"], "expected": ["output"], "observed": ["output", "trace"], "result": "FAIL"}
+{"version": "0.1.22", "path": "task-loop", "requested": ["trace"], "expected": ["trace"], "observed": ["output", "trace"], "result": "FAIL"}

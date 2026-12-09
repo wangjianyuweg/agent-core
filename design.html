@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How an output-only stream subscription is applied</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  #chart { width: 1400px; height: 708px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+<main>
+  <div id="chart" aria-hidden="true"></div>
+  <p class="sr">A billing-support chat evaluates an output-only SDK subscription for its browser event stream.
+  With synthetic output and trace events, the single-round and task-loop paths return both modes when they omit the subscription.
+  Applying the requested selection before yielding to the subscriber returns only output. The host separately validates browser events.</p>
+</main>
+<script>
+  // Keep the HTML editable and independent of a local filesystem layout.
+  const library = document.createElement('script');
+  library.src = location.hash === '#offline' ? './echarts.min.js'
+    : 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js';
+  library.onload = draw;
+  document.head.append(library);
+
+  function draw() {
+    const chart = echarts.init(document.getElementById('chart'), null, {renderer:'svg'});
+    const c = {ink:'#182e44', muted:'#435b72', line:'#c6d3dd', faint:'#eef3f6',
+      bad:'#963b26', badsoft:'#fff0e9', good:'#155d50', goodsoft:'#e4f5ee',
+      dark:'#173449', white:'#fff', rule:'#9baebb'};
+    const items = [];
+    const box = (x,y,w,h,fill,stroke=fill,r=10) => items.push({
+      type:'rect', silent:true, shape:{x,y,width:w,height:h,r},
+      style:{fill,stroke,lineWidth:1}});
+    const line = (x1,y1,x2,y2,stroke=c.line,n=1) => items.push({
+      type:'line', silent:true, shape:{x1,y1,x2,y2}, style:{stroke,lineWidth:n}});
+    const label = (x,y,body,size=20,color=c.ink,weight=400,font='Arial') => items.push({
+      type:'text', silent:true, style:{x,y,text:body,fill:color,font:weight+' '+size+'px '+font,verticalAlign:'top'}});
+    const arrow = (x1,y,x2) => {
+      line(x1,y,x2-7,y,c.rule,2);
+      items.push({type:'polygon', silent:true, shape:{points:[[x2-9,y-5],[x2,y],[x2-9,y+5]]}, style:{fill:c.rule}});
+    };
+    const pill = (x,y,w,text,fg,bg) => {
+      box(x,y,w,37,bg,bg,7);
+      label(x+13,y+8,text,18,fg,600,'Menlo,monospace');
+    };
+
+    box(0,0,1400,708,c.white,c.white,0);
+    label(48,38,'How an output-only stream subscription is applied',42,c.ink,700);
+    label(49,101,'A billing-support chat evaluates which SDK events can feed its browser event stream.',24,c.muted);
+    box(48,157,1304,77,c.dark,c.dark,10);
+    label(73,182,'SDK request',22,c.white,700);
+    label(257,181,'DeepAgent.stream(…, stream_modes=[BaseStreamMode.OUTPUT])',23,c.white,400,'Menlo,monospace');
+
+    label(68,271,'Execution path',21,c.ink,700);
+    label(450,271,'Session produces',21,c.ink,700);
+    label(771,271,'Before fix',21,c.bad,700);
+    label(1100,271,'With mode selection',21,c.good,700);
+    line(48,311,1352,311,c.line,1);
+
+    function row(y,title,detail) {
+      label(68,y+2,title,25,c.ink,700);
+      label(68,y+42,detail,18,c.muted,400);
+      pill(450,y+7,95,'OUTPUT',c.ink,c.faint);
+      pill(555,y+7,86,'TRACE',c.ink,c.faint);
+      arrow(670,y+26,732);
+      pill(771,y+7,95,'OUTPUT',c.ink,c.faint);
+      pill(876,y+7,86,'TRACE',c.bad,c.badsoft);
+      arrow(990,y+26,1053);
+      pill(1100,y+7,95,'OUTPUT',c.good,c.goodsoft);
+    }
+    row(342,'Single round','DeepAgent delegates to ReActAgent.');
+    line(48,431,1352,431,c.line,1);
+    row(462,'Task loop','DeepAgent reads the session directly.');
+    line(48,552,1352,552,c.line,1);
+    label(68,585,'Where to enforce the subscription',25,c.ink,700);
+    label(68,630,'Apply the requested modes before yielding to the SDK caller. The host separately validates browser events.',23,c.muted);
+
+    chart.setOption({animation:false,graphic:items});
+    document.documentElement.dataset.chartReady=echarts.version;
+  }
+</script>
+</html>

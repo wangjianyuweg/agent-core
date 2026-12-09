@@ -1,0 +1,15 @@
+SDK stream subscription probe
+Fixture writers: OUTPUT, TRACE
+
+Build: b7e712fe3353
+Agent path      Requested       Expected        Observed        Result
+react           default         output,trace    output,trace    PASS
+react           output          output          output          PASS
+react           trace           trace           trace           PASS
+single-round    default         output,trace    output,trace    PASS
+single-round    output          output          output          PASS
+single-round    trace           trace           trace           PASS
+task-loop       default         output,trace    output,trace    PASS
+task-loop       output          output          output          PASS
+task-loop       trace           trace           trace           PASS
+Checks: 9 passed, 0 failed
